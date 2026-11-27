@@ -13,9 +13,6 @@ void clearStdin();
 
 int main(void)
 {
-
-
-
 	// variables
 	int option;
 	int exit = 0;
@@ -25,21 +22,23 @@ int main(void)
 	int flag;
 	int i;
 	
-	
+	printf("****************************************************************************\n");
+	printf("Welcome to the terminal based Scrabble Word Validator and Score Calculator!\n");
+	printf("****************************************************************************\n");
 	do
 	{
 		flag = 0;
 		
-		printf("\n1. %-30s |", "Add a word to dictionary");
-		printf("\n-----------------------------------\n");
-		printf("2. %-30s |", "Remove a word from dictionary");
-		printf("\n-----------------------------------\n");
-		printf("3. %-30s |", "Verify word");
-		printf("\n-----------------------------------\n");
-		printf("4. %-30s |", "Delete the dictionary");
-		printf("\n-----------------------------------\n");
-		printf("5. %-30s |", "Exit program");
-		printf("\n-----------------------------------\n");
+		printf("\n	 1. %-30s |", "Add a word to dictionary");
+		printf("\n	------------------------------------");
+		printf("\n	 2. %-30s |", "Remove a word from dictionary");
+		printf("\n	------------------------------------");
+		printf("\n	 3. %-30s |", "Verify word");
+		printf("\n	------------------------------------");
+		printf("\n	 4. %-30s |", "Delete the dictionary");
+		printf("\n	------------------------------------");
+		printf("\n	 5. %-30s |", "Exit program");
+		printf("\n	------------------------------------\n");
 		
 //		do
 //		{
@@ -67,12 +66,16 @@ int main(void)
 				}
 				else
 				{
-					printf("Invalid input. Enter a single number from 1 to 5 (without any whitespaces).\n");
+					printf("\n-----------------------------------------------------------------------------------------------------------------\n");
+					printf("|		error: Invalid input. Enter a single number from 1 to 5 (without any whitespaces).		|\n");
+					printf("-----------------------------------------------------------------------------------------------------------------\n");
 				}
 			}
 			else
 			{
-				printf("Invalid input. Enter a single number from 1 to 5 (without any whitespaces).\n");
+				printf("\n-----------------------------------------------------------------------------------------------------------------\n");
+				printf("|		error: Invalid input. Enter a single number from 1 to 5 (without any whitespaces).		|\n");
+				printf("-----------------------------------------------------------------------------------------------------------------\n");
 			}
 		}
 		while (flag == 0);
@@ -89,7 +92,7 @@ int main(void)
 				break;
 			
 			case 3:
-				printf("\nEnter a word to search if it exists and calculate points: ");
+				printf("	Enter a word to search if it exists and calculate points: ");
 				scanf("%49s", searchWord);
 				clearStdin();
 				
@@ -101,12 +104,19 @@ int main(void)
 				
 				if (verification == 1)
 				{
-					printf("\n Valid word\n");
+					printf("\n-----------------------------------------\n");
+					printf("|		Valid Word		|\n");
 					calculatePoints(searchWord);
 				}
 				else if (verification == 0)
 				{
-					printf("\nInvalid Word\n");
+					printf("\n-----------------------------------------\n");
+					printf("|		Invalid Word		|\n");
+					printf("-----------------------------------------\n");
+				}
+				else
+				{
+					
 				}
 
 				break;
@@ -120,7 +130,9 @@ int main(void)
 				break;					
 				
 			default:
-				printf("Incorrect option entered\n");
+				printf("\n-----------------------------------------------------------------------------------------------------------------\n");
+				printf("|		error: Invalid input. Enter a single number from 1 to 5 (without any whitespaces).		|\n");
+				printf("\n-----------------------------------------------------------------------------------------------------------------\n");
 				return 1;
 		}
 	}
@@ -131,7 +143,9 @@ int main(void)
 void delete()
 {
 	char confirm;
-	printf("\n\n!!!!!CAUTION!!!!!\n\n");
+	printf("\n-------------------------------------------------\n");
+	printf("|		!!!!! CAUTION !!!!!		|\n");
+	printf("-------------------------------------------------\n");
 	printf("This will whipe the dictionary out, are you sure you want to procede? (enter y for yes, any other character for no): ");
 	scanf(" %c", &confirm);
 	clearStdin();
@@ -140,6 +154,9 @@ void delete()
 	{
 		FILE *fptr = fopen("dictionary.txt", "w");
 		fclose(fptr);
+		printf("\n---------------------------------------------------------\n");
+		printf("|		Dictionary successfully deleted		|\n");
+		printf("---------------------------------------------------------\n");
 	}
 }
 
@@ -152,7 +169,7 @@ void addWord()
 	int flag = 0;
 	int i, j;
 
-	printf("Enter a word to add in dictionary: ");
+	printf("	Enter a word to add in dictionary: ");
 	scanf("%49s", putWord);
 	clearStdin();
 	
@@ -165,7 +182,9 @@ void addWord()
 	
 	if (fptr == NULL)
 	{
-		printf("\nerror: dictionary.txt is missing.\n");
+		printf("\n-------------------------------------------------------------------------\n");
+		printf("|		error: dictionary.txt is missing.		|\n");
+		printf("-------------------------------------------------------------------------\n");
 		return;
 	}
 
@@ -183,7 +202,9 @@ void addWord()
 	
 	if (words == NULL)
 	{
-		printf("\nMalloc failed\n");
+		printf("\n-------------------------------------------------------------------------\n");
+		printf("|		error: Malloc failed		|\n");
+		printf("-------------------------------------------------------------------------\n");
 		return;
 	}
 
@@ -193,7 +214,9 @@ void addWord()
 		words[i] = malloc(sizeof(char) * 50);
 		if (words[i] == NULL)
 		{
-			printf("\nMalloc failed\n");
+			printf("\n-------------------------------------------------------------------------\n");
+			printf("|		error: Malloc failed		|\n");
+			printf("-------------------------------------------------------------------------\n");
 			for(j = 0; j < i; j++)
 			{
 				free(words[j]);
@@ -205,9 +228,9 @@ void addWord()
 		
 		if (strcmp(words[i], putWord) == 0)
 		{
-			printf("\n------------------------------------------------------------\n");
-			printf("word already exists inside the dictionary\n");
-			printf("\n------------------------------------------------------------\n");
+				printf("\n-------------------------------------------------------------------------\n");
+				printf("|		word \"%s\" already exists inside dictionary		|\n", putWord);
+				printf("-------------------------------------------------------------------------\n");
 			fclose(fptr);
 			
 			for (j = 0; j < i; j++)
@@ -242,6 +265,10 @@ void addWord()
 		fputc('\n', fptr);
 	}
 	
+	printf("\n-------------------------------------------------------------------------\n");
+	printf("|		word \"%s\" successfully added to dictionary		|\n", putWord);
+	printf("-------------------------------------------------------------------------\n");
+
 	fclose(fptr);
 	
 	for (j = 0; j < word_count; j++)
@@ -260,7 +287,7 @@ void removeWord()
 	int flag = 0;
 	int i, j;
 
-	printf("Enter a word to remove from dictionary: ");
+	printf("	Enter a word to remove from dictionary: ");
 	scanf("%49s", removeWord);
 	clearStdin();
 	
@@ -273,7 +300,9 @@ void removeWord()
 	
 	if (fptr == NULL)
 	{
-		printf("\nerror: dictionary.txt is missing.\n");
+		printf("\n-------------------------------------------------------------------------\n");
+		printf("|		error: dictionary.txt is missing.		|\n");
+		printf("-------------------------------------------------------------------------\n");
 		return;
 	}
 
@@ -290,7 +319,9 @@ void removeWord()
 	char **words = malloc(sizeof(char*) * word_count);
 	if (words == NULL)
 	{
-		printf("\nmalloc failed\n");
+			printf("\n-------------------------------------------------------------------------\n");
+			printf("|		error: Malloc failed		|\n");
+			printf("-------------------------------------------------------------------------\n");
 		return;
 	}
 	
@@ -300,7 +331,9 @@ void removeWord()
 		words[i] = malloc(sizeof(char) * 50);
 		if (words[i] == NULL)
 		{
-			printf("\nmalloc failed\n");
+			printf("\n-------------------------------------------------------------------------\n");
+			printf("|		error: Malloc failed		|\n");
+			printf("-------------------------------------------------------------------------\n");
 			for (j = 0; j < i; j++)
 			{
 				free(words[j]);
@@ -320,9 +353,9 @@ void removeWord()
 		
 	if (flag == 0)
 	{
-		printf("\n------------------------------------------------------------\n");
-		printf("word does not exist inside the dictionary\n");
-		printf("\n------------------------------------------------------------\n");
+		printf("\n-------------------------------------------------------------------------\n");
+		printf("|		word \"%s\" does not exist inside dictionary		|\n", removeWord);
+		printf("-------------------------------------------------------------------------\n");
 	}
 	else
 	{
@@ -336,6 +369,9 @@ void removeWord()
 			fputs(words[i], fptr);
 			fputc('\n', fptr);
 		}
+		printf("\n-------------------------------------------------------------------------\n");
+		printf("|		word \"%s\" successfully removed from dictionary		|\n", removeWord);
+		printf("-------------------------------------------------------------------------\n");
 	}	
 	
 	for (j = 0; j < word_count; j++)
@@ -356,7 +392,9 @@ int verifyWord(char *searchWord)
 	
 	if (fptr == NULL)
 	{
-		printf("\nerror: dictionary.txt is missing.\n");
+		printf("\n-------------------------------------------------------------------------\n");
+		printf("|		error: dictionary.txt is missing.		|\n");
+		printf("-------------------------------------------------------------------------\n");		
 		return -1;
 	}
 	
@@ -388,7 +426,8 @@ void calculatePoints(char *word)
 		points += value[word[i] - 'a'];
 	
 	}
-	printf("\nPoints: %d", points);
+	printf("|		Points: %d		|\n", points);
+	printf("-----------------------------------------\n");
 }
 
 void clearStdin()
